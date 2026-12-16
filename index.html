@@ -1,0 +1,110 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R&P Solutions | Confiabilidad industrial y mantenimiento predictivo</title>
+<meta name="description" content="Ingeniería de confiabilidad, mantenimiento predictivo y monitoreo de condición para la industria en México y Latinoamérica.">
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#0a1a30;--coal:#14171c;--steel:#9aa6b5;--line:#2a3b55;--red:#d92d3a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--navy);color:#fff;font:400 17px/1.6 Arial,sans-serif}
+a{color:inherit}section,header,footer{padding:64px max(20px,calc(50% - 560px))}section{scroll-margin-top:60px}
+h1,h2{font-stretch:118%;line-height:1.1;letter-spacing:-.02em}h1{font-size:clamp(2.2rem,6vw,4.2rem);max-width:15ch}h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:28px}
+p{max-width:65ch;color:#d5dbe4}
+nav{position:sticky;top:0;z-index:2;background:var(--coal);display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:12px max(20px,calc(50% - 560px))}
+nav a{text-decoration:none;font-size:.9rem}nav b{margin-right:auto;font-stretch:125%}b i{color:var(--red);font-style:normal}
+button,.btn{font:600 1rem Archivo,Arial;background:var(--red);color:#fff;border:1px solid var(--red);padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+.alt{background:none;border-color:var(--steel)}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+svg{width:100%;height:auto;margin-top:36px}
+.alt2{background:var(--coal)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.grid>div{border-top:2px solid var(--line);padding-top:16px}h3{font-size:1.15rem;margin-bottom:8px}ul{padding-left:18px;color:var(--steel)}
+.grid a{color:#fff;font-size:.9rem;display:inline-block;margin-top:10px}
+label{display:block;font-size:.9rem}input,select,textarea{width:100%;margin-top:4px;padding:11px;font:inherit;background:#fff;border:0;color:#111}
+form{display:grid;gap:14px;max-width:640px;margin-top:24px}.ck{display:flex;gap:10px}.ck input{width:auto}.hp{position:absolute;left:-9999px}
+#wa{position:fixed;right:18px;bottom:18px;background:#127a4b;border-color:#127a4b;border-radius:30px;z-index:3}
+dialog{margin:auto;max-width:520px;padding:24px;color:#111}dialog p{color:#222;margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><b>R<i>&amp;</i>P SOLUTIONS</b>
+<a href="#nosotros" data-en="About">Nosotros</a><a href="#servicios" data-en="Services">Servicios</a><a href="#industrias" data-en="Industries">Industrias</a><a href="#tecnologia" data-en="Technology">Tecnología</a><a href="#contacto" data-en="Contact">Contacto</a>
+<button class="alt" id="lang">EN</button></nav>
+
+<header>
+<h1 data-en="We turn data into industrial reliability.">Transformamos datos en confiabilidad industrial.</h1>
+<p lang="en"><strong>Engineering reliability. Predicting performance.</strong></p>
+<p data-en="Specialized engineering to optimize asset performance, anticipate failures and improve operational availability.">Soluciones de ingeniería especializada para optimizar el desempeño de tus activos, anticipar fallas y mejorar la disponibilidad operacional.</p>
+<div class="row"><a class="btn" href="#contacto" data-en="Request an assessment">Solicitar diagnóstico</a><a class="btn alt" href="#servicios" data-en="See our services">Conocer nuestros servicios</a></div>
+<svg id="fft" viewBox="0 0 1000 200" role="img" aria-label="Espectro FFT ilustrativo"></svg>
+<div class="row" id="peaks"></div><p id="diag" aria-live="polite"></p>
+</header>
+
+<section id="nosotros" class="alt2"><h2 data-en="Engineering focused on your assets">Ingeniería enfocada en tus activos</h2>
+<p data-en="R&amp;P Solutions is an engineering consultancy for industrial reliability and asset performance.">R&amp;P Solutions es una consultoría de ingeniería en confiabilidad industrial y desempeño de activos.</p><br>
+<div class="grid" id="about"></div></section>
+
+<section id="servicios"><h2 data-en="Services">Servicios</h2><div class="grid" id="srv"></div></section>
+<section id="industrias" class="alt2"><h2 data-en="Industries">Industrias</h2><div class="grid" id="ind"></div></section>
+<section id="tecnologia"><h2 data-en="Technology and capabilities">Tecnología y capacidades</h2><div class="grid" id="tec"></div></section>
+<section class="alt2"><h2 data-en="Why R&amp;P Solutions">Por qué R&amp;P Solutions</h2><div class="grid" id="why"></div></section>
+
+<section id="contacto"><h2 data-en="Tell us about your critical equipment">Cuéntanos sobre tus equipos críticos</h2>
+<form id="f">
+<label><span data-en="Full name">Nombre completo</span><input name="nombre" required></label>
+<label><span data-en="Company">Empresa</span><input name="empresa" required></label>
+<label><span data-en="Business email">Correo corporativo</span><input type="email" name="correo" required></label>
+<label><span data-en="Phone">Teléfono</span><input type="tel" name="telefono" required pattern="[0-9+() \-]{10,}"></label>
+<label><span data-en="Industry">Industria</span><select name="industria" id="selI" required></select></label>
+<label><span data-en="Service of interest">Servicio de interés</span><select name="servicio" id="selS" required></select></label>
+<label><span data-en="Your industrial challenge">Describe tu reto industrial</span><textarea name="reto" rows="4" required minlength="20"></textarea></label>
+<input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ck"><input type="checkbox" required><span data-en="I accept the privacy policy">Acepto la política de privacidad</span></label>
+<button data-en="Send request">Enviar solicitud</button><p id="st" role="status"></p>
+</form></section>
+
+<footer class="alt2"><b>R<i>&amp;</i>P SOLUTIONS</b><p>Reliability &amp; Predictive</p>
+<p><a href="mailto:reliabilityandpredictive@gmail.com">reliabilityandpredictive@gmail.com</a><br><a href="tel:+524641510127">464 151 0127</a></p>
+<p><a href="#servicios" data-en="Services">Servicios</a>, <a href="#industrias" data-en="Industries">Industrias</a></p>
+<div class="row"><button class="alt" id="priv" data-en="Privacy policy">Aviso de privacidad</button></div><p>© 2026 R&amp;P Solutions</p></footer>
+<a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<dialog id="dl"><p data-en="R&amp;P Solutions uses the data you submit only to answer your request. To access, correct or delete it, write to reliabilityandpredictive@gmail.com.">R&amp;P Solutions usa los datos que envías únicamente para responder tu solicitud. Para acceder, corregirlos o eliminarlos, escribe a reliabilityandpredictive@gmail.com.</p><form method="dialog"><button>OK</button></form></dialog>
+
+<script>
+// CONFIGURACIÓN
+const CONFIG={formEndpoint:"",whatsapp:"524641510127"}; // endpoint: URL de Formspree, CRM o función propia
+let L=0;const $=s=>document.querySelector(s),t=p=>p.split("|")[L];
+const D={
+about:[["Misión|Mission","Convertir los datos de condición en decisiones de mantenimiento que reducen fallas, paros y costos.|Turn condition data into maintenance decisions that reduce failures, stoppages and costs."],
+["Visión|Vision","Ser un socio de ingeniería confiable en confiabilidad de activos y mantenimiento predictivo.|Be a trusted engineering partner for asset reliability and predictive maintenance."],
+["Valores|Values","Excelencia técnica, innovación, confiabilidad, eficiencia operativa y éxito del cliente.|Technical excellence, innovation, reliability, operational efficiency and customer success."],
+["Certificaciones|Certifications","Vibraciones CAT I y II, termografía IRT niveles 1 y 2, ultrasonido CAT I y II.|Vibration CAT I and II, IRT thermography levels 1 and 2, ultrasound CAT I and II."]],
+srv:[["Ingeniería de confiabilidad|Reliability engineering","Evaluaciones, RCM, análisis de causa raíz, FMEA, criticidad y KPIs (MTBF, MTTR, disponibilidad).|Assessments, RCM, root cause analysis, FMEA, criticality and KPIs (MTBF, MTTR, availability)."],
+["Mantenimiento predictivo|Predictive maintenance","Estrategia, vibraciones, termografía, ultrasonido, lubricación y diagnóstico.|Strategy, vibration, thermography, ultrasound, lubrication and diagnostics."],
+["Monitoreo de condición|Condition monitoring","Monitoreo en línea, sensores inalámbricos, diagnóstico remoto, tendencias y detección temprana.|Online monitoring, wireless sensors, remote diagnostics, trends and early detection."],
+["Mantenimiento de precisión|Precision maintenance","Alineación láser, balanceo dinámico y diagnóstico e inspección de equipo rotativo.|Laser alignment, dynamic balancing, rotating equipment diagnostics and inspection."],
+["Consultoría y capacitación|Consulting and training","Estrategia de mantenimiento, auditorías, programas de mejora, soporte en sitio y entrenamiento.|Maintenance strategy, audits, improvement programs, on-site support and training."]],
+ind:[["Automotriz|Automotive","Anticipar fallas en motores, bombas y transportadores que detienen la línea.|Anticipate failures in motors, pumps and conveyors that stop the line."],
+["Manufactura|Manufacturing","Priorizar el mantenimiento según la criticidad de cada equipo.|Prioritize maintenance by equipment criticality."],
+["Minería|Mining","Vigilar reductores, molinos y bandas en condiciones severas.|Watch gearboxes, mills and belts in harsh conditions."],
+["Alimentos y bebidas|Food and beverage","Proteger la continuidad de lotes y líneas de envasado.|Protect batch and packaging line continuity."],
+["Energía|Energy","Monitorear equipo rotativo y transformadores.|Monitor rotating equipment and transformers."],
+["Petróleo y gas|Oil and gas","Apoyar la integridad de bombas y compresores críticos.|Support the integrity of critical pumps and compressors."],
+["Farmacéutica|Pharmaceutical","Sostener la estabilidad de servicios como HVAC y aire comprimido.|Keep utilities such as HVAC and compressed air stable."]],
+tec:[["Vibración y FFT|Vibration and FFT","Identificación de desbalance, desalineación y holguras por su frecuencia.|Identify unbalance, misalignment and looseness by frequency."],
+["Diagnóstico de rodamientos|Bearing diagnostics","Frecuencias de defecto y ultrasonido para detectar daño temprano.|Defect frequencies and ultrasound to detect early damage."],
+["Termografía|Thermography","Puntos calientes en sistemas eléctricos y mecánicos.|Hot spots in electrical and mechanical systems."],
+["IoT y analítica|IoT and analytics","Sensores, tableros y tendencias para decidir qué atender primero.|Sensors, dashboards and trends to decide what to address first."]],
+why:["Menos paros no planeados|Less unplanned downtime","Mayor disponibilidad|Better availability","Detección temprana de fallas|Earlier failure detection","Costos de mantenimiento optimizados|Optimized maintenance costs","Mejor ciclo de vida del activo|Better asset life cycle","Decisiones basadas en datos|Data-driven decisions"].map(x=>[x,""])};
+const P=[["1X",160,150,"Posible desbalance: pico dominante a la velocidad de giro.|Possible unbalance: dominant peak at running speed."],["2X",320,100,"Posible desalineación: revisar acoplamiento.|Possible misalignment: check the coupling."],["BPFO",640,70,"Posible defecto en pista exterior del rodamiento.|Possible bearing outer race defect."]];
+let sel=0;
+function spec(){let d="M0 180";for(let x=0;x<=1000;x+=4){let y=180-(Math.sin(x*1.7)**2)*9;P.forEach(p=>y-=p[2]*Math.exp(-((x-p[1])**2)/40));d+=`L${x} ${y}`}
+$("#fft").innerHTML=`<path d="${d}" fill="none" stroke="#9aa6b5" stroke-width="2"/><line x1="${P[sel][1]}" x2="${P[sel][1]}" y1="10" y2="185" stroke="#d92d3a" stroke-width="3"/>`;
+$("#peaks").innerHTML=P.map((p,i)=>`<button class="${i==sel?"":"alt"}" aria-pressed="${i==sel}" onclick="sel=${i};spec()">${p[0]}</button>`).join("");
+$("#diag").textContent=t(P[sel][3])+t(" (Ejemplo ilustrativo)| (Illustrative example)")}
+function render(){for(const k in D)$("#"+k).innerHTML=D[k].map(([h,p])=>`<div><h3>${t(h)}</h3>${p?`<p>${t(p)}</p>`:""}${k=="srv"?`<a href="#contacto" onclick="$('#selS').selectedIndex=${D.srv.findIndex(s=>s[0]==h)+1}">${t("Solicitar información|Ask about this")}</a>`:""}</div>`).join("");
+for(const[id,k]of[["#selI","ind"],["#selS","srv"]]){const i=$(id).selectedIndex;$(id).innerHTML=`<option value="">${t("Selecciona|Select")}</option>`+D[k].map(x=>`<option>${t(x[0])}</option>`).join("");$(id).selectedIndex=Math.max(i,0)}
+$("#wa").href=`https://wa.me/${CONFIG.whatsapp}?text=`+encodeURIComponent(t("Hola, me interesa información sobre confiabilidad, predictivo, monitoreo, consultoría o capacitación.|Hello, I'd like information on reliability, predictive maintenance, monitoring, consulting or training."));spec()}
+$("#lang").onclick=()=>{L=1-L;document.documentElement.lang=L?"en":"es";$("#lang").textContent=L?"ES":"EN";document.querySelectorAll("[data-en]").forEach(e=>{e.dataset.es??=e.innerHTML;e.innerHTML=L?e.dataset.en:e.dataset.es});$("#st").textContent="";render()};
+$("#priv").onclick=()=>$("#dl").showModal();
+$("#f").onsubmit=async e=>{e.preventDefault();const f=e.target,s=$("#st"),data=new FormData(f);if(data.get("_gotcha"))return;
+if(!CONFIG.formEndpoint){s.textContent=t("El envío en línea aún no está activo. Escríbenos a reliabilityandpredictive@gmail.com.|Online sending is not active yet. Email us at reliabilityandpredictive@gmail.com.");return}
+s.textContent=t("Enviando…|Sending…");try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",body:data,headers:{Accept:"application/json"}});if(!r.ok)throw 0;f.reset();s.textContent=t("Solicitud enviada. Te contactaremos pronto.|Request sent. We will contact you soon.")}catch{s.textContent=t("No se pudo enviar. Intenta de nuevo o escríbenos por correo.|Could not send. Try again or email us.")}};
+render();
+</script></body></html>
